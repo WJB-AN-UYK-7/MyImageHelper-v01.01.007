@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Target WPF on .NET 8 for Windows -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+
+    <!-- Allow using WinForms FolderBrowserDialog for simpler folder picking -->
+    <UseWindowsForms>true</UseWindowsForms>
+
+    <!-- Application icon (explicit) -->
+    <ApplicationIcon>Assets\MyImageHelper.ico</ApplicationIcon>
+
+    <!-- Nullable reference types -->
+    <Nullable>enable</Nullable>
+
+    <!-- Set an assembly version from AppVersion at build time if provided -->
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <NeutralLanguage>en-US</NeutralLanguage>
+
+    <!-- Treat build as release by default when not specified -->
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Explicitly declare icon/resource so build tools see it -->
+    <None Include="Assets\MyImageHelper.ico" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- Preserve XAML compilation artifacts -->
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup></Project>
+
