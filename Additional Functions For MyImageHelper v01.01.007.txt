@@ -1,0 +1,76 @@
+Additional Functions For MyImageHelper v01.01.007
+
+
+Add a new Windows Form, Icon Window' to the MyImageHelper Application. This change is going to require changes to both the 
+MyImageHelper Main Window and the new Icon Window which must created during this change.
+
+Changes To The Main Window:
+Changes to MyImageHelper Main Window consist mainly adding a menu selection option the Action button titled, 'Set Rating Icon'.
+When this menu option is selected by the user, the Main Window logic will activate and display the Icon Window.  Doing this
+allows the user to select any rating icon he wants to apply to the currently open Parent Folder under control of the Main Window.
+When the Main Window opens the Icon Window it needs pass the folder path of Parent folder to the Icon Window in an argument so
+the user selected Icon can be assigned to that Parent folder by the Icon Window logic.  
+
+
+Requirements For The Icon Window:
+The new Window is named as 'Icon Window' window and its Title is 'MyImageHelper - Assign Rating Icon'.
+
+Purpose:
+The purpose of the Icon Window is to display a set of 31 Icons to the user in a windows form that is separate from the Main Window.
+The each displayed icon represents a rating value which can be assigned to the current Parent folder that is open in the Main 
+Window.  The assigned Icon will be used as the folder icon of the Parent folder that is open in the Main Window at the time that the
+assignment is made.
+
+Window Layout:
+Structurally the window will have many of the same characteristics, properties, and actions of the Main Window as follows:
+The Icon Window will be sizeable, draggable, have a toolbar, title, and vertical slider just like the Main Window.
+The toolbar on the Icon Window will have a command button in it, titled 'Assign Rating Icon'.  This command button will be 
+placed on the Icon Window toolbar in the same position as the 'Create IDX Images' command button is on the Main Window.
+The Icon Window will display the rating icons in a scrolling list box in the same manner as the Main Window does with images.
+The Icons in the list box are single select only, one and only one, of the icons may be assigned to the target Parent folder
+open in the Main Window.  Only '.ico' files will be displayed in the Inco Window, no other file types are allowed to be displayed.
+
+Functional Requirements
+When activated the Icon Window Loaded event needs to load the full address the Icon files from the following path: 
+'C:\Windows\System32\PS Icons\New Models' This folder contains all 31 of the rating icon files used by the Icon Window Logic.
+is a constant value, all the icon files named below reside in this folder. Usually when Icon files are displayed in a MS Explorer
+window the a fixed size based on 'Layout and view options.' associated with the view mode selected by the user.  For the purposes
+of the Icon Window the icon will always be displayed at 256x256 resolution and Icon Window when opened need to accommodate this
+icon display size.  In addition the order of the icon displayed must be in row column tabular format as follows:
+
+Order of display:
+
+Blk-5.00 Stars.ico	Blk-5.25 Stars.ico	Blk-5.33 Stars.ico	Blk-5.50 Stars.ico	Blk-5.66 Stars.ico	Blk-5.75 Stars.ico
+
+Grn-5.00 Stars.ico	Grn-5.25 Stars.ico	Grn-5.33 Stars.ico	Grn-5.50 Stars.ico	Grn-5.66 Stars.ico	Grn-5.75 Stars.ico
+
+Pnk-5.00 Stars.ico	Pnk-5.25 Stars.ico	Pnk-5.33 Stars.ico	Pnk-5.50 Stars.ico	Pnk-5.66 Stars.ico	Pnk-5.75 Stars.ico
+
+Purp-5.00 Stars.ico	Purp-5.25 Stars.ico	Purp-5.33 Stars.ico	Purp-5.50 Stars.ico	Purp-5.66 Stars.ico	Purp-5.75 Stars.ico
+
+Model-Gry.ico
+
+Icon files are selected singerly, no more that one icon can be selected at one time and no more than one icon can assigned to the Parent 
+folder at a time. Once an icon is selected, the user may click the 'Set Rating Icon' to assign the selected icon to the Parent folder.  To
+affect this selection the logic behind the 'Set Rating Icon' command button will need to do the following:
+
+First check to see an icon has previously been assigned to the target Parent folder via a desktop.ini file.  If a desktop.ini is present in 
+the Parent folder then a rating icon has been assigned previously and the desktop.ini file must be deleted and a new desktop.ini file created
+to take its place.  If a desktop.ini file does not exist then a new desktop.ini file must created an copied to the target Parent folder.  A 
+ratings icon desktop has the following structure:
+
+[.ShellClassInfo]
+IconFile=%SystemRoot%\system32\PS Icons\Models\<Rating Icon.ico>
+IconIndex=0
+
+Where '<Rating Icon.ico>' is the selected rating icon's filename.  In order to work properly, the desktop.ini file must have the
+'System File' attribute set to True and should have the 'Hidden File' attribute set to True and the 'Archive File' attribute set to True.
+
+	H (Hidden): File is not visible in default view.
+	S (System): File is a system file.
+	A (Archive): File has changed since last backup. 
+
+
+
+
+
