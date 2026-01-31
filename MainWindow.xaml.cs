@@ -541,6 +541,39 @@ namespace MyImageHelper
             }
         }
 
+        private void Action_SetFolderIcon_Click(object sender, RoutedEventArgs e)
+        {
+            // Get the folder path from the currently displayed folder path textbox
+            var folderPath = FolderPathTextBox.Text;
+
+            if (string.IsNullOrWhiteSpace(folderPath))
+            {
+                System.Windows.MessageBox.Show(this, "No folder selected. Please select an image to identify the folder.", "Set Folder Icon", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            if (!Directory.Exists(folderPath))
+            {
+                System.Windows.MessageBox.Show(this, $"Folder not found: {folderPath}", "Set Folder Icon", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            try
+            {
+                var iconWindow = new IconWindow(folderPath)
+                {
+                    Owner = this
+                };
+
+                iconWindow.ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Failed to open icon window: {ex}");
+                System.Windows.MessageBox.Show(this, $"Failed to open icon window:\n{ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         #endregion
 
         #region Simple progress dialog (WPF window created in code)
